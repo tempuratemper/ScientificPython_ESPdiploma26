@@ -34,7 +34,7 @@ It's not a good idea to download the `.zip` with the new material every day. Let
 
 From the email instructions, you should have already cloned the repository.
 
-Technically, since the course resopitory is public, you don't need a github account to clone it. If you click the green "code" button and copy the `https` link, you can clone without any account. (I gave you the non-https instructions so that you could test the ssh keys.) 
+Technically, since the course repository is public, you don't need a github account to clone it. If you click the green "code" button and copy the `https` link, you can clone without any account. (I gave you the non-https instructions so that you could test the ssh keys.) 
 
 ```
 git clone THE_LINK_YOU_COPIED
@@ -49,7 +49,7 @@ git pull origin main
 
 to update your folder. 
 
-*Actually, .ipnb files are not really suited to be tracked with git as they are not "pure code". To avoid confusion and conflicts with the original files, I suggest to make a copy of each Lecture/Exercises notebooks and work in them, not the original ones.*
+*Actually, .ipynb files are not really suited to be tracked with git as they are not "pure code". To avoid confusion and conflicts with the original files, I suggest making a copy of each Lecture/Exercises notebook and working in the copy, not in the original.*
 
 
 Let's hope that everyone already did the next steps for the passwordless access.
@@ -77,7 +77,7 @@ git remote -v
 
 You should see 4 lines now.
 
-Create a folder for your homework now, put a copy of a Lecture1 file there .
+Create a folder for your homework now, put a copy of the Lecture1 file there.
 
 Do
 
@@ -111,13 +111,13 @@ Check online if the changes got uploaded.
 
 ### Gitignore
 
-You can create a `.gitignore` file with filenames or extentions listed there - then git will ignore those giles. If you are sure that your `.gitignore` is good, you can just do 
+You can create a `.gitignore` file with filenames or extensions listed there - then git will ignore those files. If you are sure that your `.gitignore` is good, you can just do 
 
 ```
 git add -A
 ```
 
-instead of adding files manually. Sooner of later you will push some trash like this, so ONLY do it on your own repositories or if there are way too many files to add.
+instead of adding files manually. Sooner or later you will push some trash like this, so ONLY do it on your own repositories or if there are way too many files to add.
 
 
 ### Bonus - Now let's make a nice bash prompt
@@ -167,7 +167,7 @@ What happens?
 
 ### Make your own repository
 
-Since our repository is public, so are your forks. If you want your homework to not be accesible by anyone on the internet, you can make a separate private repository and keep your things there. Actually, it's a good idea to keep all your code for any projects backed up in some github repository.
+Since our repository is public, so are your forks. If you want your homework to not be accessible by anyone on the internet, you can make a separate private repository and keep your things there. Actually, it's a good idea to keep all your code for any projects backed up in some github repository.
 
 Just go to github and follow visual instructions to create a new repository (choose "with README"), then 
 
@@ -214,7 +214,7 @@ The result should look like this:
 
 ### Creating branches from the old commits
 
-Sometimes might want to return to the past and see how things could have played differently. With git you can!
+Sometimes you might want to return to the past and see how things could have played differently. With git you can!
 
 Just do 
 
@@ -237,7 +237,7 @@ git revert <commit-hash>
 
 (you get commit hash from the log)
 
-Push the New Reverting Commit:
+Push the new reverting commit:
 
 ```bash
 git push origin <branch-name>
@@ -248,7 +248,7 @@ This will keep your history untouched, and also record your reverting things. It
 
 # git reset (Use with caution)
 
-The git reset command moves the current branch pointer to the specified commit, essentially discarding commits. This method rewrites commit history, which can be problematic if others are working on the same branch. On the bring side, it has more options.
+The git reset command moves the current branch pointer to the specified commit, essentially discarding commits. This method rewrites commit history, which can be problematic if others are working on the same branch. On the bright side, it has more options.
 
 
 ```bash
@@ -257,7 +257,7 @@ git reset --hard HEAD~1
 
 This command moves the current branch pointer back by one commit (HEAD~1). If you need to undo multiple commits, replace 1 with the number of commits you want to go back.
 
-Then you need to force push the updated Branch:
+Then you need to force push the updated branch:
 
 ```bash
 git push origin <branch-name> --force
@@ -288,7 +288,7 @@ you cannot use revert or reset because your "git log" doesn't show the true hist
 git reflog
 ```
 
-Here you can see hashes of the lost things and then you can reset or (better, cause you are already too deep into the mess to reset again) create a new branch from it.
+Here you can see hashes of the lost things and then you can reset or (better, because you are already too deep into the mess to reset again) create a new branch from it.
 
 
 As a fun way to understand git, go to [this site](https://learngitbranching.js.org/) and do at least the first 2 "rows" of the puzzles. 
@@ -304,6 +304,9 @@ For windows, look for "anaconda prompt".
 
 Once installed, to make sure you have the latest version, run
 
+```
+conda update conda
+```
 
 To create an environment, do 
 
@@ -335,9 +338,9 @@ conda install numpy
 Sometimes you would need to specify a "channel", but it's usually stated on the pages of the packages you are installing.
 
 
-Some packages are available in `pip` rather than conda. Install `pip` **INSIDE THE ENVIRONMENT** (on all never versions of conda it will be already installed), do not use the system one (you can check with `which pip` to make sure you have the right one). It's also worth noting that `pip` is less strict with versions compatibilities which can lead to problems, so *when owrking on your laptops* I'd recomend to use `conda install` first and then use `pip` if that fails (using python on a supercomputer is an entirely different matter and "naive" use of conda might lead to very serious performace loss).
+Some packages are available in `pip` rather than conda. Install `pip` **INSIDE THE ENVIRONMENT** (on all newer versions of conda it will be already installed), do not use the system one (you can check with `which pip` to make sure you have the right one). It's also worth noting that `pip` is less strict with version compatibility, which can lead to problems, so *when working on your laptops* I'd recommend using `conda install` first and then use `pip` if that fails (using python on a supercomputer is an entirely different matter and "naive" use of conda might lead to very serious performance loss).
 
-We want to configure Jupyter work with conda, for that I'd recommend to also install it inside the environment. Use the following commands (which you should have done already by email instaustions):
+We want to configure Jupyter to work with conda, for that I'd recommend to also install it inside the environment. Use the following commands (which you should have done already following the email instructions):
 
 ```
 conda install -c conda-forge jupyterlab
@@ -363,7 +366,7 @@ conda deactivate
 
 Note: If you are on Linux and deal with a lot of non-python scientific packages installed, it might be wise to deactivate conda when not using python as sometimes it messes up the environment in tricky ways.
 
-To delete an environent:
+To delete an environment:
 
 ```
 conda remove -n ENV_NAME --all
