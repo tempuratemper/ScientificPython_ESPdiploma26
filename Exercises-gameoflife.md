@@ -36,7 +36,7 @@ from matplotlib.colors import ListedColormap
 
 GREEN = ListedColormap(["#E0E0E0", "green"]) # you can change the color to whatever you like
 
-class GoF:
+class :
 
     def __init__(self, filename):
         self.field =  # read the file with numpy and transpose (cause of the way I created the file)
@@ -49,8 +49,8 @@ class GoF:
         plt.title(f"generation {self.generation}")
         plt.show() #or save
 
-game = GoF("data/ships.txt") #make sure you have the right path
-print(game.N, game.M, game.field.sum())   # should be 40 64 66.0
+game = GoL("data/ships.txt") #make sure you have the right path
+print(game.N, game.M)   # should be 40 64 
 game.show() 
 ```
 
@@ -77,7 +77,7 @@ First create the rules for ONE cell, as a method that gets the value of the cell
 After this step, you should be able to run (in "main" part) the following code and compare the pictures with what I showed
 
 ```python
-game = GoF("data/ships.txt")
+game = GoL("data/ships.txt")
 game.run(30)
 game.show()  
 ```
