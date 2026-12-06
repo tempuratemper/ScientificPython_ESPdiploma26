@@ -43,7 +43,7 @@ class GOL:
     
   def save_gif(self, filename, nsteps, fps=5):
     fig, ax = plt.subplots()
-    image = ax.imshow(self.field, cmap=AQUARIUM) #change the color if you wish
+    image = ax.imshow(self.field, cmap=AQUARIUM) # change the color if you wish
 
     def update(frame):                        # FuncAnimation calls this with frame = 0, 1, 2, ...
       if frame > 0:                         # frame 0 is the picture we already have
